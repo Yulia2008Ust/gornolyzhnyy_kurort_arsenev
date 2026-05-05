@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Новости горнолыжного курорта Арсеньев — события, акции, открытие новых трасс и обновления инфраструктуры.">
+    <title>Новости — Горнолыжный курорт «Арсеньев»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica Neue', sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f0f4f8;
+        }
+
+        .top-bar {
+            background: #0f1629;
+            padding: 8px 0;
+            font-size: 9pt;
+            color: #a0b4cc;
+            border-bottom: 1px solid #1e2d47;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: #b8cee8;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .top-bar a:hover {
+            color: #7ec8e3;
+        }
+
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 15px 0 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 50px;
+        }
+
+        .logo-text h1 {
+            font-size: 16pt;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #0f1629;
+        }
+
+        .logo-text h1 span {
+            color: #5b9bd5;
+        }
+
+        .logo-text p {
+            font-size: 8pt;
+            color: #8899aa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .header-contact {
+            text-align: right;
+            font-size: 10pt;
+        }
+
+        .header-contact .phone {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #5b9bd5;
+        }
+
+        nav {
+            background: #5b9bd5;
+        }
+
+        .main-nav {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main-nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 22px;
+            font-size: 10pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            background: #3d7eb5;
+        }
+
+        .page-banner {
+            background: linear-gradient(135deg, #0f1629 0%, #1a2d4a 100%);
+            padding: 60px 0;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .page-banner h2 {
+            font-size: 24pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .page-banner p {
+            color: #a0b4cc;
+            margin-top: 10px;
+            font-size: 11pt;
+        }
+
+        .breadcrumbs {
+            background: #ffffff;
+            padding: 12px 0;
+            font-size: 9pt;
+            color: #8899aa;
+            border-bottom: 1px solid #e8ecf0;
+        }
+
+        .breadcrumbs a {
+            color: #5b9bd5;
+            text-decoration: none;
+        }.breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            background: #ffffff;
+            padding: 50px 0;
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f7fafc;
+            transition: background 0.3s;
+        }
+
+        .news-item:hover {
+            background: #e8f2fa;
+        }
+
+        .news-date {
+            flex: 0 0 90px;
+            background: #5b9bd5;
+            color: #ffffff;
+            border-radius: 6px;
+            text-align: center;
+            padding: 12px 10px;
+            align-self: flex-start;
+        }
+
+        .news-date .day {
+            font-size: 22pt;
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+        }
+
+        .news-date .month {
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .news-content h4 {
+            font-size: 13pt;
+            color: #0f1629;
+            margin-bottom: 8px;
+        }
+
+        .news-content p {
+            font-size: 10pt;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .news-content .tag {
+            display: inline-block;
+            background: #dceaf5;
+            color: #3d7eb5;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 8pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #0f1629;
+            padding: 40px 0 20px 0;
+            font-size: 10pt;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        footer h4 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 12pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer p, footer a {
+            color: #a0b4cc;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        footer a:hover {
+            color: #7ec8e3;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e2d47;
+            padding-top: 20px;
+            text-align: center;
+            color: #5a6e85;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <header>
+        <div class="container">
+            <div class="header-main">
+                <div class="logo-area">
+                    <a href="index.html"><img src="images/logo.png" alt="Горнолыжный курорт Арсеньев"></a>
+                    <div class="logo-text">
+                        <h1>Курорт <span>Арсеньев</span></h1>
+                        <p>Горнолыжный комплекс</p>
+                    </div>
+                </div>
+                <div class="header-contact">
+                    <p>Бронирование и справки</p>
+                    <p class="phone">+7 (42361) 4-20-25</p>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="main-nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О курорте</a></li>
+                    <li><a href="trails.html">Трассы</a></li><li><a href="hotels.html">Отели</a></li>
+                    <li><a href="prices.html">Цены</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="news.html" class="active">Новости</a></li>
+                    <li><a href="school.html">Школа</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <div class="container">
+            <h2>Новости</h2>
+            <p>События, акции и обновления курорта</p>
+        </div>
+    </section>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <a href="index.html">Главная</a> &raquo; Новости
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">14</span>
+                        <span class="month">янв</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">Трассы</span>
+                        <h4>Открыта новая трасса «Лесная» для продвинутых лыжников</h4>
+                        <p>С сегодняшнего дня гостям курорта доступна шестая по счёту трасса протяжённостью 1,5 км с перепадом высот 200 метров. Трасса проходит через живописный лесной массив и уже получила отличные отзывы от первых посетителей.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">28</span>
+                        <span class="month">дек</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">События</span>
+                        <h4>Новогодняя ночь на курорте: праздничный фейерверк и ночное катание</h4>
+                        <p>Встречайте Новый год на высоте! 31 декабря мы продлеваем работу подъёмников до 01:00, а в полночь над склонами прогремит праздничный салют. Ресторан курорта подготовил специальное новогоднее меню.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">10</span>
+                        <span class="month">дек</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">Акции</span>
+                        <h4>Сезонные ски-пассы со скидкой 20% до конца декабря</h4>
+                        <p>Только до 31 декабря вы можете приобрести сезонный ски-пасс на 20% дешевле. Безлимитное катание на всех трассах курорта в течение всего зимнего сезона 2025/2026. Успейте забронировать!</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">01</span>
+                        <span class="month">дек</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">Курорт</span>
+                        <h4>Зимний сезон 2025/2026 официально открыт</h4>
+                        <p>Мы рады объявить об открытии нового зимнего сезона! Все 12 километров трасс подготовлены и ждут гостей. Система искусственного оснежения обеспечила отличное покрытие с первых дней декабря.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">15</span>
+                        <span class="month">ноя</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">Инфраструктура</span><h4>Завершено строительство открытого бассейна с подогревом</h4>
+                        <p>К началу сезона мы подготовили приятный сюрприз для гостей — открытый бассейн с подогревом и панорамным видом на горы. Температура воды поддерживается на уровне 30°C даже в самые морозные дни.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">
+                        <span class="day">22</span>
+                        <span class="month">окт</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="tag">Школа</span>
+                        <h4>Новая команда инструкторов прошла сертификацию</h4>
+                        <p>10 новых инструкторов пополнили штат нашей горнолыжной школы. Все специалисты прошли обучение по международным стандартам и готовы работать с гостями любого уровня подготовки — от новичков до экспертов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Курорт «Арсеньев»</h4>
+                    <p>Приморский край, г. Арсеньев,<br>горная цепь Сихотэ-Алинь</p>
+                    <p>Тел.: +7 (42361) 4-20-25</p>
+                    <p>Email: info@arsgora2025.ru</p>
+                </div>
+                <div>
+                    <h4>Услуги</h4>
+                    <p><a href="trails.html">Трассы и подъёмники</a></p>
+                    <p><a href="hotels.html">Проживание</a></p>
+                    <p><a href="rental.html">Прокат снаряжения</a></p>
+                    <p><a href="school.html">Школа инструкторов</a></p>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <p><a href="about.html">О курорте</a></p>
+                    <p><a href="news.html">Новости</a></p>
+                    <p><a href="reviews.html">Отзывы</a></p>
+                    <p><a href="contacts.html">Контакты</a></p>
+                </div>
+                <div>
+                    <h4>Режим работы</h4>
+                    <p>Пн–Вс: 09:00 – 21:00</p>
+                    <p>Подъёмники: 09:00 – 20:30</p>
+                    <p>Прокат: 08:30 – 20:45</p>
+                    <p>Ресторан: 10:00 – 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Горнолыжный курорт «Арсеньев». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
